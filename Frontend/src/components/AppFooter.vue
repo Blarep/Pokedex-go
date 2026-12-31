@@ -45,7 +45,7 @@
           id="json"
           ref="uploadedJson"
           @change="this.uploadData"
-          accept="application/json">
+          accept=".json,application/json,text/plain">
       </v-btn>
       <v-btn
         @click="this.downloadData"
@@ -60,16 +60,64 @@
         title="Descargar txt"
         density="compact"/>
     </v-btn-group>
+    <v-dialog v-model="uploadDialog" max-width="420">
+      <v-card>
+        <v-card-text>{{ uploadText }}</v-card-text>
+        <v-card-actions>
+          <v-spacer/>
+          <v-btn @click="uploadDialog = false" color="#ff5b00" variant="flat">Aceptar</v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
   </v-footer>
 </template>
 
 <script>
 
-
 import { useGenStore } from '@/store/genStore';
 import { useDataStore } from '@/store/dataStore';
 import { useTabStore } from '@/store/tabStore'; 
-import { useFilterStore } from '@/store/filterStore'; 
+import { useFilterStore } from '@/store/filterStore';
+
+const markFields = ['captured', 'shiny', 'dark', 'purified', 'lucky'];
+
+// Revisa un respaldo completo y devuelve sus pokémon por id. Si algo está mal, lanza un error con el motivo
+function readBackup(text, knownIds) {
+  let list;
+  try {
+    list = JSON.parse(text);
+  } catch {
+    throw new Error('El archivo está dañado o no es un JSON.');
+  }
+  if (!Array.isArray(list)) {
+    throw new Error('El archivo no contiene una lista de pokémon.');
+  }
+  const backup = new Map();
+  list.forEach((pokemon) => {
+    // Los respaldos de mayo de 2024 traen posiciones vacías si se marcó alguna mega
+    if (pokemon === null) {
+      return;
+    }
+    const id = Number(pokemon.id);
+    if (!knownIds.has(id)) {
+      // Los primeros respaldos traen formas que la app nunca mostró y ya no están en la lista
+      if (id > 10090 && id <= 10277) {
+        return;
+      }
+      const detail = pokemon.id === undefined ? 'sin id' : `id ${pokemon.id}`;
+      throw new Error(`El archivo tiene un pokémon que la app no conoce (${detail}).`);
+    }
+    if (markFields.some((field) => typeof pokemon[field] !== 'boolean')) {
+      throw new Error(`El pokémon con id ${id} tiene datos incompletos o dañados.`);
+    }
+    // En esos mismos respaldos la mega marcada está repetida: vale la última
+    backup.set(id, pokemon);
+  });
+  if (backup.size === 0) {
+    throw new Error('El archivo no tiene ningún pokémon.');
+  }
+  return backup;
+}
 
   export default {
     data() {
@@ -86,6 +134,9 @@ import { useFilterStore } from '@/store/filterStore';
         toggleList: [],
         toggleField: '',
         toggleValue: false,
+        // Resultado de "Cargar datos"
+        uploadDialog: false,
+        uploadText: '',
         items: [
           {
             id: 1,
@@ -144,20 +195,33 @@ import { useFilterStore } from '@/store/filterStore';
       changeGen(selectedGen) {
         this.genStore.setGen(selectedGen);
       },
-      uploadData(event) {
+      async uploadData(event) {
         const file = event.target.files[0];
-        if (file.type !== 'application/json' || !file) {
-          alert('Por favor selecciona un archivo JSON.');
+        if (!file) {
           return;
         }
-        const reader = new FileReader();
-        reader.onload = () => {
-          const jsonContent = JSON.parse(reader.result);
-          jsonContent.forEach((pokemon) => {
-            this.dataStore.replacePokemonData(pokemon);
+        // Se vacía el selector para poder cargar el mismo archivo otra vez
+        event.target.value = '';
+        try {
+          const text = await file.text().catch(() => {
+            throw new Error('No se pudo leer el archivo.');
           });
-        };
-        reader.readAsText(file);
+          const pokemonList = this.dataStore.getListData();
+          const backup = readBackup(text, new Set(pokemonList.map((pokemon) => Number(pokemon.id))));
+          // Desde aquí el respaldo ya está validado. Solo se copian las marcas
+          pokemonList.forEach((pokemon) => {
+            const saved = backup.get(Number(pokemon.id));
+            if (saved) {
+              markFields.forEach((field) => {
+                pokemon[field] = saved[field];
+              });
+            }
+          });
+          this.uploadText = `Se cargaron los datos de ${backup.size} pokémon.`;
+        } catch (error) {
+          this.uploadText = `No se cargó nada. ${error.message}`;
+        }
+        this.uploadDialog = true;
       },
       downloadData() {
         this.dataStore.downloadData();

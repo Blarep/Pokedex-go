@@ -14,7 +14,7 @@ El contexto del proyecto y la forma de trabajar están en [CLAUDE.md](CLAUDE.md)
 - [ ] 3. Que la pestaña visible sea la que se modifica
 - [x] 4. Pedir confirmación en "Marcar/Desmarcar Todos"
 - [x] 5. Corregir los nombres cortados
-- [ ] 6. Hacer segura la carga de datos
+- [x] 6. Hacer segura la carga de datos
 
 **Contadores**
 - [ ] 7. Juntar generaciones y categorías en un solo archivo
@@ -361,3 +361,4 @@ Fuentes: `https://pokemon-go-api.github.io/pokemon-go-api/api/pokedex.json` (cam
 _Anotar aquí lo que aparezca durante una tarea y no sea parte de ella._
 
 - La barra inferior no cabe en una ventana de 1200 px de ancho: no se ven los botones de Novena Generación, Megas y las dos descargas, y "Faltantes" sale cortado. Falta revisarla en el celular. Archivo: `AppFooter.vue`. (Visto en la tarea 1.)
+- "Cargar datos" reemplaza las marcas actuales por las del archivo sin pedir confirmación: con un respaldo antiguo se pierde lo marcado después. Archivo: `AppFooter.vue`. (Visto en la tarea 6.)

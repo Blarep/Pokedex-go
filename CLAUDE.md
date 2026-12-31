@@ -52,7 +52,8 @@ Categorías: Normal = `captured`, Shiny = `shiny`, Oscuro = `dark`, Purificado =
 **Regla principal: nunca perder lo que el usuario ya marcó.**
 
 - Las marcas viven en `localStorage`, clave `data`, con la forma `{"data": [...]}`. Las otras claves son `gen`, `tab` y `filter`. No renombrar claves ni campos.
-- Los respaldos descargados (`Pokédex.json`) son ese mismo arreglo y deben poder cargarse siempre, también los antiguos.
+- Los respaldos descargados (`Pokédex.json`) son ese mismo arreglo y deben poder cargarse siempre, también los antiguos. Al cargar se valida todo el archivo antes de cambiar algo, y solo se copian las marcas (`readBackup` y `uploadData`, en `AppFooter.vue`).
+- Los respaldos de abril y mayo de 2024 son distintos: si se marcó una mega, traen miles de `null` y esa mega repetida (vale la última). Los primeros traen además los ids 10091 a 10277, que se ignoran.
 - `pokedex.json` solo se usa si no hay datos guardados. Agregarle pokémon no cambia nada para quien ya usó la app (tarea 12).
 - El `id` puede venir como número (`1`) o como texto (`"1"`), porque la carta lo guarda como texto al marcar. Comparar con `Number(id)`.
 - `replacePokemonData` calcula la posición a partir del id: `id - 1`, o `id - 8976` desde el 10001. Solo funciona si la lista está completa y en orden (tarea 11).
