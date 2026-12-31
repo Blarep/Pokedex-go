@@ -17,6 +17,33 @@
 <script>
 import { useFilterStore } from '@/store/filterStore';
 import { useDataStore } from '@/store/dataStore';
+
+// Nombres que no se pueden deducir del interno: el guion es parte del nombre, o les falta el apóstrofo o las tildes
+const specialNames = {
+  'nidoran-f': 'Nidoran ♀',
+  'nidoran-m': 'Nidoran ♂',
+  'farfetchd': "Farfetch'd",
+  'mr-mime': 'Mr. Mime',
+  'ho-oh': 'Ho-Oh',
+  'mime-jr': 'Mime Jr.',
+  'porygon-z': 'Porygon-Z',
+  'flabebe': 'Flabébé',
+  'type-null': 'Type: Null',
+  'jangmo-o': 'Jangmo-o',
+  'hakamo-o': 'Hakamo-o',
+  'kommo-o': 'Kommo-o',
+  'tapu-koko': 'Tapu Koko',
+  'tapu-lele': 'Tapu Lele',
+  'tapu-bulu': 'Tapu Bulu',
+  'tapu-fini': 'Tapu Fini',
+  'sirfetchd': "Sirfetch'd",
+  'mr-rime': 'Mr. Rime',
+  'wo-chien': 'Wo-Chien',
+  'chien-pao': 'Chien-Pao',
+  'ting-lu': 'Ting-Lu',
+  'chi-yu': 'Chi-Yu',
+};
+
 export default {
   props: {
     id: String,
@@ -32,7 +59,6 @@ export default {
     jsonToChange: {},
     dataStore: useDataStore(),
     filterStore: useFilterStore(),
-    exceptions: ['ho-oh', 'chi-yu', 'chien-pao', 'hakamo-o', 'jangmo-o', 'kommo-o', 'porygon-z', 'ting-lu', 'wo-chien'],
     imgUrl: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/',
   }),
   computed: {
@@ -94,12 +120,13 @@ export default {
       }
     },
     getName() {
-      return this.exceptions.indexOf(this.name) != -1
-      || (Number(this.id) < 10000 && Number(this.id) > 980)
-      || this.name.includes('-mega')
-      || this.name.includes('-primal')
-      ? this.name.replace('-', ' ')
-      : this.name.split('-')[0]
+      if (specialNames[this.name]) {
+        return specialNames[this.name];
+      }
+      // En megas, primigenias y novena generación se muestra el nombre completo; en el resto se quita la forma
+      const showFullName = this.isMega || (Number(this.id) < 10000 && Number(this.id) > 980);
+      const name = showFullName ? this.name.replaceAll('-', ' ') : this.name.split('-')[0];
+      return name.replace(/(^| )[a-z]/g, (letter) => letter.toUpperCase());
     },
   },
   methods: {
@@ -145,7 +172,6 @@ export default {
 
 .name {
   margin-top: -1rem;
-  text-transform: capitalize !important;
 }
 
 </style>

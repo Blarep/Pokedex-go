@@ -13,7 +13,7 @@ El contexto del proyecto y la forma de trabajar están en [CLAUDE.md](CLAUDE.md)
 **Errores**
 - [ ] 3. Que la pestaña visible sea la que se modifica
 - [x] 4. Pedir confirmación en "Marcar/Desmarcar Todos"
-- [ ] 5. Corregir los nombres cortados
+- [x] 5. Corregir los nombres cortados
 - [ ] 6. Hacer segura la carga de datos
 
 **Contadores**
