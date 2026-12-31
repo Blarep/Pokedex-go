@@ -42,6 +42,8 @@ const specialNames = {
   'chien-pao': 'Chien-Pao',
   'ting-lu': 'Ting-Lu',
   'chi-yu': 'Chi-Yu',
+  'meowstic-male-mega': 'Meowstic ♂ Mega',
+  'meowstic-female-mega': 'Meowstic ♀ Mega',
 };
 
 export default {

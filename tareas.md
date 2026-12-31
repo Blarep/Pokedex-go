@@ -22,9 +22,9 @@ El contexto del proyecto y la forma de trabajar están en [CLAUDE.md](CLAUDE.md)
 
 **Más pokémon**
 - [x] 9. Buscar pokémon por id y no por posición
-- [ ] 10. Sumar pokémon nuevos sin perder lo marcado
+- [x] 10. Sumar pokémon nuevos sin perder lo marcado
 - [x] 11. ~~Agregar formas regionales~~ (descartada)
-- [ ] 12. Agregar las megas nuevas
+- [x] 12. Agregar las megas nuevas
 
 **Cierre**
 - [ ] 13. Borrar lo que no se usa
@@ -220,7 +220,9 @@ No cambia lo guardado en `localStorage` ni el filtro de `Home.vue`: ahí solo se
 
 **Requiere:** tareas 9 y 10.
 
-**Contexto:** la app tiene 50 megas y primigenias. El 30-12-2026, PokéAPI tenía 49 megas que la app no trae, con ids del 10278 al 10326.
+**Contexto:** la app tenía 50 megas y primigenias. El 30-12-2026, PokéAPI tenía 49 megas que la app no traía, con ids del 10278 al 10326.
+
+**Decidido (31-12-2026):** se quedan las 49, también las que vienen en varias versiones casi iguales (Meowstic, Magearna y Tatsugiri).
 
 **Decidido (31-12-2026):** se agregan todas, aunque algunas todavía no hayan salido en Pokémon GO.
 

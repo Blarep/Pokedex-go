@@ -10033,5 +10033,446 @@
         "dark": false,
         "purified": false,
         "lucky": false
+    },
+    {
+        "id": 10278,
+        "name": "clefable-mega",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
+    },
+    {
+        "id": 10279,
+        "name": "victreebel-mega",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
+    },
+    {
+        "id": 10280,
+        "name": "starmie-mega",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
+    },
+    {
+        "id": 10281,
+        "name": "dragonite-mega",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
+    },
+    {
+        "id": 10282,
+        "name": "meganium-mega",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
+    },
+    {
+        "id": 10283,
+        "name": "feraligatr-mega",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
+    },
+    {
+        "id": 10284,
+        "name": "skarmory-mega",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
+    },
+    {
+        "id": 10285,
+        "name": "froslass-mega",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
+    },
+    {
+        "id": 10286,
+        "name": "emboar-mega",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
+    },
+    {
+        "id": 10287,
+        "name": "excadrill-mega",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
+    },
+    {
+        "id": 10288,
+        "name": "scolipede-mega",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
+    },
+    {
+        "id": 10289,
+        "name": "scrafty-mega",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
+    },
+    {
+        "id": 10290,
+        "name": "eelektross-mega",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
+    },
+    {
+        "id": 10291,
+        "name": "chandelure-mega",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
+    },
+    {
+        "id": 10292,
+        "name": "chesnaught-mega",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
+    },
+    {
+        "id": 10293,
+        "name": "delphox-mega",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
+    },
+    {
+        "id": 10294,
+        "name": "greninja-mega",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
+    },
+    {
+        "id": 10295,
+        "name": "pyroar-mega",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
+    },
+    {
+        "id": 10296,
+        "name": "floette-mega",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
+    },
+    {
+        "id": 10297,
+        "name": "malamar-mega",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
+    },
+    {
+        "id": 10298,
+        "name": "barbaracle-mega",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
+    },
+    {
+        "id": 10299,
+        "name": "dragalge-mega",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
+    },
+    {
+        "id": 10300,
+        "name": "hawlucha-mega",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
+    },
+    {
+        "id": 10301,
+        "name": "zygarde-mega",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
+    },
+    {
+        "id": 10302,
+        "name": "drampa-mega",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
+    },
+    {
+        "id": 10303,
+        "name": "falinks-mega",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
+    },
+    {
+        "id": 10304,
+        "name": "raichu-mega-x",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
+    },
+    {
+        "id": 10305,
+        "name": "raichu-mega-y",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
+    },
+    {
+        "id": 10306,
+        "name": "chimecho-mega",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
+    },
+    {
+        "id": 10307,
+        "name": "absol-mega-z",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
+    },
+    {
+        "id": 10308,
+        "name": "staraptor-mega",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
+    },
+    {
+        "id": 10309,
+        "name": "garchomp-mega-z",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
+    },
+    {
+        "id": 10310,
+        "name": "lucario-mega-z",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
+    },
+    {
+        "id": 10311,
+        "name": "heatran-mega",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
+    },
+    {
+        "id": 10312,
+        "name": "darkrai-mega",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
+    },
+    {
+        "id": 10313,
+        "name": "golurk-mega",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
+    },
+    {
+        "id": 10314,
+        "name": "meowstic-male-mega",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
+    },
+    {
+        "id": 10315,
+        "name": "crabominable-mega",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
+    },
+    {
+        "id": 10316,
+        "name": "golisopod-mega",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
+    },
+    {
+        "id": 10317,
+        "name": "magearna-mega",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
+    },
+    {
+        "id": 10318,
+        "name": "magearna-original-mega",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
+    },
+    {
+        "id": 10319,
+        "name": "zeraora-mega",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
+    },
+    {
+        "id": 10320,
+        "name": "scovillain-mega",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
+    },
+    {
+        "id": 10321,
+        "name": "glimmora-mega",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
+    },
+    {
+        "id": 10322,
+        "name": "tatsugiri-curly-mega",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
+    },
+    {
+        "id": 10323,
+        "name": "tatsugiri-droopy-mega",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
+    },
+    {
+        "id": 10324,
+        "name": "tatsugiri-stretchy-mega",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
+    },
+    {
+        "id": 10325,
+        "name": "baxcalibur-mega",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
+    },
+    {
+        "id": 10326,
+        "name": "meowstic-female-mega",
+        "captured": false,
+        "shiny": false,
+        "dark": false,
+        "purified": false,
+        "lucky": false
     }
 ]

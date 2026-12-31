@@ -115,6 +115,9 @@
       this.fullList = this.dataStore.getListData();
       // Antes, al marcar un pokémon, su id quedaba guardado como texto
       this.fullList.forEach((pokemon) => { pokemon.id = Number(pokemon.id); });
+      // Agrega los pokémon de pokedex.json que no estaban en los datos guardados
+      const savedIds = new Set(this.fullList.map((pokemon) => pokemon.id));
+      this.fullList.push(...jsonData.filter((pokemon) => !savedIds.has(pokemon.id)));
       this.filterStore.setFilter('All');
     },
     methods: {

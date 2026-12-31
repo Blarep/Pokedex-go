@@ -24,7 +24,7 @@ Las mejoras pendientes están en [tareas.md](tareas.md) y se hacen **una por ses
 | `Frontend/src/components/AppFooter.vue` | Barra inferior: generaciones, marcar todos, filtros, cargar y descargar |
 | `Frontend/src/store/` | Stores de Pinia: `data`, `gen`, `tab` y `filter`. El guardado en `localStorage` está en `dataStore.js` |
 | `Frontend/src/utils/pokedex.js` | Reglas compartidas: `isMega` y `canHave` (qué categorías puede tener un pokémon) |
-| `Frontend/src/mocks/pokedex.json` | Lista inicial que usa la app: 1115 entradas |
+| `Frontend/src/mocks/pokedex.json` | Lista de pokémon que usa la app: 1164 entradas |
 | `Side/pokedex.json` | Lista completa de PokéAPI de abril de 2024: 1302 entradas |
 | `Side/getData.py` | Script que generó esa lista |
 | `docs/` | Build publicado: GitHub Pages sirve esta carpeta desde `main`. `npm run build` la vacía y la genera de nuevo. **No editar a mano** |
@@ -55,15 +55,15 @@ Categorías: Normal = `captured`, Shiny = `shiny`, Oscuro = `dark`, Purificado =
 - Las marcas viven en `localStorage`, clave `data`, con la forma `{"data": [...]}`. Las otras claves son `gen`, `tab` y `filter`. No renombrar claves ni campos.
 - Los respaldos descargados (`Pokédex.json`) son ese mismo arreglo y deben poder cargarse siempre, también los antiguos. Al cargar se valida todo el archivo antes de cambiar algo, y solo se copian las marcas (`readBackup` y `uploadData`, en `AppFooter.vue`).
 - Los respaldos de abril y mayo de 2024 son distintos: si se marcó una mega, traen miles de `null` y esa mega repetida (vale la última). Los primeros traen además los ids 10091 a 10277, que se ignoran.
-- `pokedex.json` solo se usa si no hay datos guardados. Agregarle pokémon no cambia nada para quien ya usó la app (tarea 10).
+- Para sumar pokémon basta con agregarlos al final de `pokedex.json`: al abrir, `Home.vue` agrega a los datos guardados los ids que falten, sin tocar los demás. Lo que se quite o se renombre en el JSON no cambia para quien ya usó la app.
 - El `id` se guarda como número. Antes, al marcar quedaba como texto (`"1"`): `Home.vue` convierte los guardados al abrir, pero los respaldos antiguos pueden traerlo así. Comparar con `Number(id)`.
 - `replacePokemonData` busca por id y cambia solo los campos recibidos; si el id no está, no hace nada. La lista no tiene que estar completa ni en orden.
 
 Ids:
 
 - 1 a 1025: pokédex nacional. Cortes por generación: 151, 251, 386, 493, 649, 721, 809, 905 y 1025.
-- 10001 en adelante: formas alternativas y megas. La lista de la app llega al 10090; `Side/pokedex.json`, al 10277.
-- La app muestra las 50 megas y primigenias, menos en Oscuro, salvo que ya estuvieran marcadas. Es la única combinación que se excluye. Hay otras 40 formas en la lista (Deoxys, Rotom, Giratina origen y otras) que no aparecen en ninguna pantalla.
+- 10001 en adelante: formas alternativas y megas. La lista de la app tiene del 10001 al 10090 y del 10278 al 10326 (megas agregadas el 31-12-2026); `Side/pokedex.json` llega al 10277.
+- La app muestra las 99 megas y primigenias, menos en Oscuro, salvo que ya estuvieran marcadas. Es la única combinación que se excluye. Hay otras 40 formas en la lista (Deoxys, Rotom, Giratina origen y otras) que no aparecen en ninguna pantalla.
 - **No reemplazar la lista volviendo a ejecutar `getData.py`:** PokéAPI cambió nombres desde 2024 (`frillish` ahora es `frillish-male`, por ejemplo). Agregar solo lo nuevo.
 
 ## Probar cambios
