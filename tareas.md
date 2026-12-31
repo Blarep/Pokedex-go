@@ -27,8 +27,8 @@ El contexto del proyecto y la forma de trabajar están en [CLAUDE.md](CLAUDE.md)
 - [x] 12. Agregar las megas nuevas
 
 **Cierre**
-- [ ] 13. Borrar lo que no se usa
-- [ ] 14. Escribir el README
+- [x] 13. Borrar lo que no se usa
+- [x] 14. Escribir el README
 
 ---
 
@@ -253,14 +253,13 @@ Fuente: `https://pokeapi.co/api/v2/pokemon?limit=2000`.
 
 ### 14. Escribir el README
 
-**Problema:** `Frontend/README.md` es el de la plantilla de Vuetify y no hay uno del proyecto.
+**Problema:** `Frontend/README.md` era el de la plantilla de Vuetify y no había uno del proyecto.
+
+**Decidido (31-12-2026):** el README lo escribió el usuario y es corto: qué es, quién lo hizo, el enlace y que los datos se pueden pasar a otro dispositivo. Cómo ejecutarla y publicarla está en `CLAUDE.md`.
 
 **Pasos**
-- Crear `README.md` en la raíz: qué es, enlace a la página, cómo usarla, cómo respaldar los datos, cómo ejecutarla y cómo publicarla.
+- Crear `README.md` en la raíz.
 - Borrar los README de plantilla de `Frontend/`, `Frontend/src/components/` y `Frontend/src/plugins/`.
-
-**Listo cuando**
-- Alguien que no conoce el proyecto puede levantarlo siguiendo solo el README.
 
 ---
 
@@ -272,5 +271,5 @@ Fuente: `https://pokeapi.co/api/v2/pokemon?limit=2000`.
 
 _Anotar aquí lo que aparezca durante una tarea y no sea parte de ella._
 
-- La barra inferior no cabe en una ventana de 1200 px de ancho: no se ven los botones de Novena Generación, Megas y las dos descargas, y "Faltantes" sale cortado. Falta revisarla en el celular. Archivo: `AppFooter.vue`. (Visto en la tarea 1.)
+- La barra inferior no cabe en una ventana de 1200 px de ancho: no se ven los botones de Novena Generación, Megas y las dos descargas, y "Faltantes" sale cortado. En tamaño de celular es peor: en vertical (390 px) no se puede cambiar de generación, ni usar "Faltantes", ni cargar o descargar datos; en horizontal (844 px) solo se ven las generaciones 1 a 5 y no se ven las descargas. Medido en Edge con ventanas de ese tamaño, no en un celular real. Archivo: `AppFooter.vue`. (Visto en las tareas 1 y 14.)
 - "Cargar datos" reemplaza las marcas actuales por las del archivo sin pedir confirmación: con un respaldo antiguo se pierde lo marcado después. Archivo: `AppFooter.vue`. (Visto en la tarea 6.)

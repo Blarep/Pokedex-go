@@ -5,22 +5,6 @@ def get_pokemon_details(url):
     id = url.split("/")[-2]
     sprite_url = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/"+ id +".png"
     return id, sprite_url
-    if response.status_code == 200:
-        data = response.json()
-        """
-        region_url = data["species"]["url"]
-        region_response = requests.get(region_url)
-        if region_response.status_code == 200:
-            region_data = region_response.json()
-            region = region_data["generation"]["name"]
-        else:
-            region = "Unknown"
-        """
-        sprite_url = data["sprites"]["front_default"]
-        #return region, sprite_url
-        return sprite_url
-    else:
-        return "Unknown"
 
 def get_all_pokemon():
     url = "https://pokeapi.co/api/v2/pokemon?limit=1500"

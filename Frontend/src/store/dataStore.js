@@ -74,6 +74,5 @@ export const useDataStore = defineStore('data', {
       let blob = new Blob([txtContent], {type: "text/plain;charset=utf-8"});
       saveAs(blob, "Pokédex.txt");
     },
-    plugins: [persistStatePlugin]
   }
 });
