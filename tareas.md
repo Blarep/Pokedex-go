@@ -18,12 +18,12 @@ El contexto del proyecto y la forma de trabajar están en [CLAUDE.md](CLAUDE.md)
 
 **Faltantes**
 - [x] 7. Quitar las megas de Oscuro
-- [ ] 8. Pasar el TXT a español
+- [x] 8. Revisar el TXT de faltantes
 
 **Más pokémon**
-- [ ] 9. Buscar pokémon por id y no por posición
+- [x] 9. Buscar pokémon por id y no por posición
 - [ ] 10. Sumar pokémon nuevos sin perder lo marcado
-- [ ] 11. Agregar formas regionales
+- [x] 11. ~~Agregar formas regionales~~ (descartada)
 - [ ] 12. Agregar las megas nuevas
 
 **Cierre**
@@ -168,19 +168,14 @@ No cambia lo guardado en `localStorage` ni el filtro de `Home.vue`: ahí solo se
 - El TXT no nombra megas en Oscuro.
 - Con una mega marcada como oscura antes del cambio, se ve solo esa y la marca sigue al recargar.
 
-### 8. Pasar el TXT a español
-
-**Problema:** el TXT dice cuáles faltan, pero con títulos en inglés ("Captured", "Not Captured", "None") y nombres internos, como `mr-mime`.
+### 8. Revisar el TXT de faltantes
 
 **Archivo:** `dataStore.js`, método `downloadDataTXT`
 
-**Pasos**
-- Pasar los títulos a español, con los nombres de las pestañas: Normal, Shiny, Oscuro, Purificado y Con suerte.
-- Usar los nombres corregidos de la tarea 5. Para eso, mover esa función a `utils/pokedex.js`.
+**Decidido (31-12-2026):** el TXT se queda con los títulos en inglés ("Captured", "Not Captured", "None") y los nombres internos, como `mr-mime`. Se usa poco y no vale la pena cambiarlo. Solo se comprobó que los datos estén bien, sin tocar código.
 
 **Listo cuando**
-- Está todo en español y los nombres son los mismos que muestra la app.
-- Los que faltan son los mismos que muestra "Faltantes", en al menos tres combinaciones de generación y pestaña.
+- Los que faltan son los mismos que muestra "Faltantes", en todas las combinaciones de generación y pestaña.
 
 ---
 
@@ -190,7 +185,7 @@ No cambia lo guardado en `localStorage` ni el filtro de `Home.vue`: ahí solo se
 
 **Problema:** `replacePokemonData` supone que la lista está completa y en orden. Si falta un id, modifica otro pokémon.
 
-**Archivos:** `dataStore.js`, `PokimonCard.vue`
+**Archivos:** `dataStore.js`, `PokimonCard.vue`, `Home.vue` (`mounted`)
 
 **Pasos**
 - Buscar por id, comparando como número.
@@ -219,19 +214,7 @@ No cambia lo guardado en `localStorage` ni el filtro de `Home.vue`: ahí solo se
 
 ### 11. Agregar formas regionales
 
-**Requiere:** tareas 9 y 10.
-
-**Decidir antes:** ¿van en una sección propia, como las megas, o junto a su generación? Recomendado: sección propia, para que las generaciones queden como están.
-
-**Pasos**
-- Copiar desde `Side/pokedex.json` las formas con `-alola`, `-galar`, `-hisui` y `-paldea`.
-- Dejar fuera `raticate-totem-alola`, `pikachu-alola-cap` y `darmanitan-galar-zen`. Quedan 57: 18 de Alola, 19 de Galar, 16 de Hisui y 4 de Paldea.
-- Agregar el botón de la sección y los nombres, por ejemplo "Rattata de Alola". Los tres Tauros de Paldea deben distinguirse.
-- Agregar la sección en los tres sitios que separan por generación: `Home.vue` (la lista), `AppFooter.vue` ("Marcar/Desmarcar Todos") y `dataStore.js` (el TXT).
-
-**Listo cuando**
-- Se ven las 57 con imagen y nombre, y se pueden marcar.
-- Lo marcado antes sigue igual.
+**Descartada (31-12-2026):** no se agregan. El juego no diferencia las formas regionales en shiny, oscuro, purificado y con suerte, así que no hace falta llevarlas aparte.
 
 ### 12. Agregar las megas nuevas
 

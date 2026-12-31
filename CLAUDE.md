@@ -56,8 +56,8 @@ Categorías: Normal = `captured`, Shiny = `shiny`, Oscuro = `dark`, Purificado =
 - Los respaldos descargados (`Pokédex.json`) son ese mismo arreglo y deben poder cargarse siempre, también los antiguos. Al cargar se valida todo el archivo antes de cambiar algo, y solo se copian las marcas (`readBackup` y `uploadData`, en `AppFooter.vue`).
 - Los respaldos de abril y mayo de 2024 son distintos: si se marcó una mega, traen miles de `null` y esa mega repetida (vale la última). Los primeros traen además los ids 10091 a 10277, que se ignoran.
 - `pokedex.json` solo se usa si no hay datos guardados. Agregarle pokémon no cambia nada para quien ya usó la app (tarea 10).
-- El `id` puede venir como número (`1`) o como texto (`"1"`), porque la carta lo guarda como texto al marcar. Comparar con `Number(id)`.
-- `replacePokemonData` calcula la posición a partir del id: `id - 1`, o `id - 8976` desde el 10001. Solo funciona si la lista está completa y en orden (tarea 9).
+- El `id` se guarda como número. Antes, al marcar quedaba como texto (`"1"`): `Home.vue` convierte los guardados al abrir, pero los respaldos antiguos pueden traerlo así. Comparar con `Number(id)`.
+- `replacePokemonData` busca por id y cambia solo los campos recibidos; si el id no está, no hace nada. La lista no tiene que estar completa ni en orden.
 
 Ids:
 
@@ -76,5 +76,5 @@ Ids:
 
 ## Convenciones
 
-- Textos de la app en español. Los valores internos (`captured`, `Obtained`, `Missing`) se quedan como están.
+- Textos de la app en español, menos el TXT de faltantes, que se queda en inglés y con nombres internos (tarea 8). Los valores internos (`captured`, `Obtained`, `Missing`) se quedan como están.
 - Cambios chicos y en el estilo del archivo. No agregar dependencias si Vuetify o Vue ya lo resuelven.

@@ -26,10 +26,9 @@ export const useDataStore = defineStore('data', {
       return this.data;
     },
     replacePokemonData(pokemonData){
-      if (pokemonData.id < 10000) {
-        this.data[pokemonData.id - 1] = pokemonData;
-      } else {
-        this.data[pokemonData.id - 8976] = pokemonData;
+      const pokemon = this.data.find((item) => Number(item.id) === Number(pokemonData.id));
+      if (pokemon) {
+        Object.assign(pokemon, pokemonData);
       }
     },
     downloadData(){

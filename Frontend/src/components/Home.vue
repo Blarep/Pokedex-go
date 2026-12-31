@@ -113,6 +113,8 @@
         this.dataStore.setListData(jsonData);
       }
       this.fullList = this.dataStore.getListData();
+      // Antes, al marcar un pokémon, su id quedaba guardado como texto
+      this.fullList.forEach((pokemon) => { pokemon.id = Number(pokemon.id); });
       this.filterStore.setFilter('All');
     },
     methods: {

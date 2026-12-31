@@ -147,7 +147,7 @@ export default {
     },
     pressPokemon() {
       this.jsonToChange = {
-        id: this.id,
+        id: Number(this.id),
         name: this.name,
         captured: this.correctTab('captured') ? !this.captured : this.captured,
         shiny: this.correctTab('shiny') ? !this.shiny : this.shiny,
