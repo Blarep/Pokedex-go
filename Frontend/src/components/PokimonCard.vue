@@ -55,6 +55,8 @@ export default {
     dark: Boolean,
     purified: Boolean,
     lucky: Boolean,
+    xxl: Boolean,
+    xxs: Boolean,
     tab: String,
   },
   data: () => ({
@@ -84,7 +86,11 @@ export default {
         } else if (this.tab == 'Purificado' && this.purified) {
           return true; 
         } else if (this.tab == 'Con suerte' && this.lucky) {
-          return true; 
+          return true;
+        } else if (this.tab == 'XXL' && this.xxl) {
+          return true;
+        } else if (this.tab == 'XXS' && this.xxs) {
+          return true;
         } else {
           return false;
         }
@@ -99,7 +105,11 @@ export default {
         } else if (this.tab == 'Purificado' && !this.purified) {
           return true; 
         } else if (this.tab == 'Con suerte' && !this.lucky) {
-          return true; 
+          return true;
+        } else if (this.tab == 'XXL' && !this.xxl) {
+          return true;
+        } else if (this.tab == 'XXS' && !this.xxs) {
+          return true;
         } else {
           return false;
         }
@@ -116,7 +126,11 @@ export default {
       } else if (this.tab == 'Purificado' && this.purified) {
         return '2px solid white'; 
       } else if (this.tab == 'Con suerte' && this.lucky) {
-        return '2px solid green'; 
+        return '2px solid green';
+      } else if (this.tab == 'XXL' && this.xxl) {
+        return '2px solid red';
+      } else if (this.tab == 'XXS' && this.xxs) {
+        return '2px solid cyan';
       } else {
         return '';
       }
@@ -143,6 +157,10 @@ export default {
         return true;
       } else if (attrChecked == 'lucky' && this.tab == 'Con suerte') {
         return true;
+      } else if (attrChecked == 'xxl' && this.tab == 'XXL') {
+        return true;
+      } else if (attrChecked == 'xxs' && this.tab == 'XXS') {
+        return true;
       } else {
         return false;
       }
@@ -156,6 +174,8 @@ export default {
         dark: this.correctTab('dark') ? !this.dark : this.dark,
         purified: this.correctTab('purified') ? !this.purified : this.purified,
         lucky: this.correctTab('lucky') ? !this.lucky : this.lucky,
+        xxl: this.correctTab('xxl') ? !this.xxl : this.xxl,
+        xxs: this.correctTab('xxs') ? !this.xxs : this.xxs,
       };
       this.dataStore.replacePokemonData(this.jsonToChange);
     },

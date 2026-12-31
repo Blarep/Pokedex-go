@@ -80,7 +80,9 @@ import { useTabStore } from '@/store/tabStore';
 import { useFilterStore } from '@/store/filterStore';
 import { canHave, isMega } from '@/utils/pokedex';
 
-const markFields = ['captured', 'shiny', 'dark', 'purified', 'lucky'];
+const markFields = ['captured', 'shiny', 'dark', 'purified', 'lucky', 'xxl', 'xxs'];
+// Categorías que se agregaron después: los respaldos anteriores no las traen
+const newFields = ['xxl', 'xxs'];
 
 // Revisa un respaldo completo y devuelve sus pokémon por id. Si algo está mal, lanza un error con el motivo
 function readBackup(text, knownIds) {
@@ -108,7 +110,8 @@ function readBackup(text, knownIds) {
       const detail = pokemon.id === undefined ? 'sin id' : `id ${pokemon.id}`;
       throw new Error(`El archivo tiene un pokémon que la app no conoce (${detail}).`);
     }
-    if (markFields.some((field) => typeof pokemon[field] !== 'boolean')) {
+    const isMissing = (field) => newFields.includes(field) && pokemon[field] === undefined;
+    if (markFields.some((field) => typeof pokemon[field] !== 'boolean' && !isMissing(field))) {
       throw new Error(`El pokémon con id ${id} tiene datos incompletos o dañados.`);
     }
     // En esos mismos respaldos la mega marcada está repetida: vale la última
@@ -221,7 +224,8 @@ function readBackup(text, knownIds) {
             const saved = backup.get(Number(pokemon.id));
             if (saved) {
               markFields.forEach((field) => {
-                pokemon[field] = saved[field];
+                // Si el respaldo no trae la categoría, se queda lo que ya estaba marcado
+                pokemon[field] = saved[field] ?? pokemon[field];
               });
             }
           });
@@ -258,6 +262,8 @@ function readBackup(text, knownIds) {
           'Oscuro': 'dark',
           'Purificado': 'purified',
           'Con suerte': 'lucky',
+          'XXL': 'xxl',
+          'XXS': 'xxs',
         }; 
         const genMap = {
           1: primera,

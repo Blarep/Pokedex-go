@@ -51,12 +51,13 @@ export const useDataStore = defineStore('data', {
         megas: pokemonList.filter((item) => item.name.includes("-mega") || item.name.includes("-primal"))
       };
 
-      const categories = ['captured', 'shiny', 'dark', 'purified', 'lucky'];
+      const categories = ['captured', 'shiny', 'dark', 'purified', 'lucky', 'xxl', 'xxs'];
       
       let txtContent = '';
       
       categories.forEach((category) => {
-        txtContent += `\n\n${category.charAt(0).toUpperCase() + category.slice(1)}:\n`;
+        const title = category.startsWith('xx') ? category.toUpperCase() : category.charAt(0).toUpperCase() + category.slice(1);
+        txtContent += `\n\n${title}:\n`;
         for (const [region, regionPokemons] of Object.entries(regions)) {
           const pokemons = regionPokemons.filter(pokemon => canHave(pokemon, category));
           if (pokemons.length === 0) {
@@ -64,9 +65,9 @@ export const useDataStore = defineStore('data', {
           }
           const filteredPokemons = pokemons.filter(pokemon => pokemon[category]);
           const notFilteredPokemons = pokemons.filter(pokemon => !pokemon[category]);
-          txtContent += `\n${region.charAt(0).toUpperCase() + region.slice(1)} - ${category.charAt(0).toUpperCase() + category.slice(1)}:\n`;
+          txtContent += `\n${region.charAt(0).toUpperCase() + region.slice(1)} - ${title}:\n`;
           txtContent += filteredPokemons.map(pokemon => pokemon.name).join(', ') || 'None';
-          txtContent += `\n${region.charAt(0).toUpperCase() + region.slice(1)} - Not ${category.charAt(0).toUpperCase() + category.slice(1)}:\n`;
+          txtContent += `\n${region.charAt(0).toUpperCase() + region.slice(1)} - Not ${title}:\n`;
           txtContent += notFilteredPokemons.map(pokemon => pokemon.name).join(', ') || 'None';
         }
       });

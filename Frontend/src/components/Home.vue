@@ -26,6 +26,8 @@
             :dark="pokemon.dark"
             :purified="pokemon.purified"
             :lucky="pokemon.lucky"
+            :xxl="pokemon.xxl"
+            :xxs="pokemon.xxs"
             :tab="tab"/>
         </div>
       </v-window-item>
@@ -59,7 +61,7 @@
         tabStore: useTabStore(),
         defaultFilter: 'All',
         tabs: [
-          'Normal', 'Shiny', 'Oscuro', 'Purificado', 'Con suerte'
+          'Normal', 'Shiny', 'Oscuro', 'Purificado', 'Con suerte', 'XXL', 'XXS'
         ],
         fullList: [],
         primera: [], segunda: [], tercera: [], cuarta: [], quinta: [], sexta: [],
@@ -91,6 +93,8 @@
           'Oscuro': 'dark',
           'Purificado': 'purified',
           'Con suerte': 'lucky',
+          'XXL': 'xxl',
+          'XXS': 'xxs',
         }[currentTab];
         if (filterAttribute) {
           filteredList = filteredList.filter(pokemon => canHave(pokemon, filterAttribute));
@@ -114,7 +118,12 @@
       }
       this.fullList = this.dataStore.getListData();
       // Antes, al marcar un pokémon, su id quedaba guardado como texto
-      this.fullList.forEach((pokemon) => { pokemon.id = Number(pokemon.id); });
+      // y las categorías XXL y XXS no existían
+      this.fullList.forEach((pokemon) => {
+        pokemon.id = Number(pokemon.id);
+        pokemon.xxl ??= false;
+        pokemon.xxs ??= false;
+      });
       // Agrega los pokémon de pokedex.json que no estaban en los datos guardados
       const savedIds = new Set(this.fullList.map((pokemon) => pokemon.id));
       this.fullList.push(...jsonData.filter((pokemon) => !savedIds.has(pokemon.id)));
