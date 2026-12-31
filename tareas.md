@@ -12,7 +12,7 @@ El contexto del proyecto y la forma de trabajar están en [CLAUDE.md](CLAUDE.md)
 
 **Errores**
 - [ ] 3. Que la pestaña visible sea la que se modifica
-- [ ] 4. Pedir confirmación en "Marcar/Desmarcar Todos"
+- [x] 4. Pedir confirmación en "Marcar/Desmarcar Todos"
 - [ ] 5. Corregir los nombres cortados
 - [ ] 6. Hacer segura la carga de datos
 
@@ -96,13 +96,15 @@ El contexto del proyecto y la forma de trabajar están en [CLAUDE.md](CLAUDE.md)
 
 **Archivo:** `AppFooter.vue`
 
+**Decidido (31-12-2026):** el mensaje no lleva número: "Se marcarán todos los pokémon Shiny de la Primera Generación", o "Se desmarcarán..." si ya están todos. El botón Aceptar es de color `#ff5b00`.
+
 **Pasos**
 - Abrir un `v-dialog` antes de aplicar el cambio.
-- Decir exactamente qué va a pasar, por ejemplo: "Se marcarán 31 pokémon como Shiny en Primera Generación". Al desmarcar, decir cuántos se desmarcan.
+- Decir exactamente qué va a pasar.
 
 **Listo cuando**
 - Cancelar no cambia nada.
-- Aceptar hace lo que decía el mensaje, y el número coincide.
+- Aceptar hace lo que decía el mensaje.
 
 ### 5. Corregir los nombres cortados
 

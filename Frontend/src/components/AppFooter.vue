@@ -13,9 +13,19 @@
       :title="item.title"
       density="compact"/>
     </v-btn-group>
-    <v-btn @click="toggleAllPokemon()" title="Marcar/Desmarcar Todos" density="compact">
+    <v-btn @click="askToggleAll()" title="Marcar/Desmarcar Todos" density="compact">
     Marcar/Desmarcar Todos
     </v-btn>
+    <v-dialog v-model="toggleDialog" max-width="420">
+      <v-card>
+        <v-card-text>{{ toggleText }}</v-card-text>
+        <v-card-actions>
+          <v-spacer/>
+          <v-btn @click="toggleDialog = false">Cancelar</v-btn>
+          <v-btn @click="toggleAllPokemon()" color="#ff5b00" variant="flat">Aceptar</v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
     <div class="filter-buttons" display="flex"
   align-items="center"
   gap="10px" >
@@ -70,6 +80,12 @@ import { useFilterStore } from '@/store/filterStore';
         genStore: useGenStore(),
         tabStore: useTabStore(),
         filterStore: useFilterStore(),
+        // Cambio pendiente de confirmar en "Marcar/Desmarcar Todos"
+        toggleDialog: false,
+        toggleText: '',
+        toggleList: [],
+        toggleField: '',
+        toggleValue: false,
         items: [
           {
             id: 1,
@@ -149,7 +165,7 @@ import { useFilterStore } from '@/store/filterStore';
       downloadDataTXT() {
         this.dataStore.downloadDataTXT();
       },
-      toggleAllPokemon() {
+      askToggleAll() {
         // Obtén la lista de Pokémon de la generación actual
         const pokemonList = this.dataStore.getListData();
         const primera = pokemonList.filter((item) => item.id <= 151);
@@ -187,10 +203,21 @@ import { useFilterStore } from '@/store/filterStore';
         const atLeastOneNotCaptured = genMap[currentGen].some(pokemon => !pokemon[tabMap[currentTab]]);
         
         // Si al menos uno no está capturado, marca todos; de lo contrario, desmarca todos
-        genMap[currentGen].forEach(pokemon => {
-          pokemon[tabMap[currentTab]] = atLeastOneNotCaptured;
+        this.toggleList = genMap[currentGen];
+        this.toggleField = tabMap[currentTab];
+        this.toggleValue = atLeastOneNotCaptured;
+
+        const action = atLeastOneNotCaptured ? 'marcarán' : 'desmarcarán';
+        const genTitle = this.items.find((item) => item.id === currentGen).title;
+        const article = currentGen === 10 ? 'las' : 'la';
+        this.toggleText = `Se ${action} todos los pokémon ${currentTab} de ${article} ${genTitle}`;
+        this.toggleDialog = true;
+      },
+      toggleAllPokemon() {
+        this.toggleList.forEach(pokemon => {
+          pokemon[this.toggleField] = this.toggleValue;
         });
-        //this.dataStore.setListData(genMap[currentGen]);
+        this.toggleDialog = false;
       },
       setFilter(selectedFilter) {
         this.filterStore.setFilter(selectedFilter);
