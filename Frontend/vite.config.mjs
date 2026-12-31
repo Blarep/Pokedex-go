@@ -42,7 +42,16 @@ export default defineConfig({
     ],
   },
   base: './',
+  // GitHub Pages publica la carpeta docs/ de la rama main
+  build: {
+    outDir: '../docs',
+    emptyOutDir: true,
+  },
   server: {
     port: 3000,
+    // En /mnt/c, WSL no avisa cuando cambia un archivo
+    watch: {
+      usePolling: true,
+    },
   },
 })
