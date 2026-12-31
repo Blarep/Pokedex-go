@@ -11,31 +11,24 @@ El contexto del proyecto y la forma de trabajar están en [CLAUDE.md](CLAUDE.md)
 - [x] 2. Hacer que el build salga directo en `docs/`
 
 **Errores**
-- [ ] 3. Que la pestaña visible sea la que se modifica
+- [x] 3. Que la pestaña visible sea la que se modifica
 - [x] 4. Pedir confirmación en "Marcar/Desmarcar Todos"
 - [x] 5. Corregir los nombres cortados
 - [x] 6. Hacer segura la carga de datos
 
-**Contadores**
-- [ ] 7. Juntar generaciones y categorías en un solo archivo
-- [ ] 8. Mostrar el contador de la vista actual
-- [ ] 9. Mostrar un resumen general
-- [ ] 10. Agregar totales al TXT
+**Faltantes**
+- [x] 7. Quitar las megas de Oscuro
+- [ ] 8. Pasar el TXT a español
 
 **Más pokémon**
-- [ ] 11. Buscar pokémon por id y no por posición
-- [ ] 12. Sumar pokémon nuevos sin perder lo marcado
-- [ ] 13. Agregar formas regionales
-- [ ] 14. Agregar las megas nuevas
-
-**Disponibilidad en Pokémon GO**
-- [ ] 15. Elegir la fuente de datos
-- [ ] 16. Generar el archivo de disponibilidad
-- [ ] 17. Dejar de contar lo que no existe en el juego
+- [ ] 9. Buscar pokémon por id y no por posición
+- [ ] 10. Sumar pokémon nuevos sin perder lo marcado
+- [ ] 11. Agregar formas regionales
+- [ ] 12. Agregar las megas nuevas
 
 **Cierre**
-- [ ] 18. Borrar lo que no se usa
-- [ ] 19. Escribir el README
+- [ ] 13. Borrar lo que no se usa
+- [ ] 14. Escribir el README
 
 ---
 
@@ -151,62 +144,49 @@ El contexto del proyecto y la forma de trabajar están en [CLAUDE.md](CLAUDE.md)
 
 ---
 
-## Contadores
+## Faltantes
 
-### 7. Juntar generaciones y categorías en un solo archivo
+### 7. Quitar las megas de Oscuro
 
-**Problema:** los cortes por generación están copiados en `Home.vue`, `AppFooter.vue` y `dataStore.js`, y la relación entre pestaña y campo, en varios sitios más. Los contadores necesitan lo mismo.
+**Requiere:** tarea 3. Sin ella, al recargar con Oscuro y Megas elegidos se vería Normal sin ninguna carta.
 
-**Pasos**
-- Crear `Frontend/src/utils/pokedex.js` con la lista de generaciones (id, título, ícono y rango), la de categorías (pestaña, campo y color) y una función que devuelva los pokémon de una generación.
-- Usarlo en `Home.vue`, `AppFooter.vue`, `PokimonCard.vue` y `dataStore.js`.
-- En `Home.vue`, quitar `filterGens` y sus diez listas: hoy un `computed` modifica datos.
+**Problema:** un pokémon oscuro no puede megaevolucionar, así que las megas y primigenias salen siempre como faltantes en Oscuro.
 
-**Listo cuando**
-- La app se comporta igual que antes: pestañas, generaciones, filtros, marcar todos y ambas descargas.
-- Los cortes (151, 251, etc.) aparecen en un solo archivo.
+**Decidido (31-12-2026):** es la única combinación que se excluye. Todo lo demás se puede marcar, aunque todavía no haya salido en Pokémon GO (shiny, oscuros y otros) o el juego no lo permita hoy (míticos con suerte). Así no hay que mantener una lista de disponibilidad.
 
-### 8. Mostrar el contador de la vista actual
-
-**Objetivo:** ver el avance de la generación y la categoría elegidas, por ejemplo "Primera Generación · Shiny: 42/151 · faltan 109".
+No cambia lo guardado en `localStorage` ni el filtro de `Home.vue`: ahí solo se agrega una línea antes, y `filterGens` se queda como está.
 
 **Pasos**
-- Calcularlo con las funciones de la tarea 7.
-- Mostrarlo arriba de la lista, con una barra `v-progress-linear`.
+- Crear `Frontend/src/utils/pokedex.js` con la regla, y usarla en la lista (`Home.vue`), en "Marcar/Desmarcar Todos" (`AppFooter.vue`) y en el TXT (`dataStore.js`).
+- En Oscuro con Megas elegido, mostrar un texto en lugar de la lista vacía, por ejemplo "Las megas no tienen versión oscura".
+- Desactivar "Marcar/Desmarcar Todos" si no hay nada que marcar: con la lista vacía, hoy diría "Se desmarcarán todos".
+- Si una mega ya está marcada como oscura, no borrar la marca: se sigue viendo y se puede desmarcar.
 
 **Listo cuando**
-- Cambia al marcar una carta, al cambiar de pestaña o generación y al marcar todos.
-- No depende del filtro: con "Faltantes" activo muestra el mismo total.
+- En Oscuro con Megas no sale ninguna carta y se ve el texto, con cualquiera de los tres filtros.
+- En Normal, Shiny, Purificado y Con suerte, las 50 megas siguen igual.
+- El TXT no nombra megas en Oscuro.
+- Con una mega marcada como oscura antes del cambio, se ve solo esa y la marca sigue al recargar.
 
-### 9. Mostrar un resumen general
+### 8. Pasar el TXT a español
 
-**Objetivo:** ver de una vez cuánto falta en total.
-
-**Pasos**
-- Agregar un botón que abra una ventana con una tabla: generaciones en filas, categorías en columnas y "tengo/total" en cada celda.
-- Agregar una fila de total que sume las nueve generaciones, con las megas aparte.
-
-**Listo cuando**
-- Los números coinciden con el contador de la tarea 8 en al menos tres combinaciones.
-- La tabla se puede leer en el celular.
-
-### 10. Agregar totales al TXT
+**Problema:** el TXT dice cuáles faltan, pero con títulos en inglés ("Captured", "Not Captured", "None") y nombres internos, como `mr-mime`.
 
 **Archivo:** `dataStore.js`, método `downloadDataTXT`
 
 **Pasos**
-- Agregar el resumen al inicio y el "tengo/total" en cada sección.
-- Pasar los títulos a español: hoy dicen "Captured" y "Not Captured".
+- Pasar los títulos a español, con los nombres de las pestañas: Normal, Shiny, Oscuro, Purificado y Con suerte.
 - Usar los nombres corregidos de la tarea 5. Para eso, mover esa función a `utils/pokedex.js`.
 
 **Listo cuando**
-- El TXT muestra los mismos números que la app y está todo en español.
+- Está todo en español y los nombres son los mismos que muestra la app.
+- Los que faltan son los mismos que muestra "Faltantes", en al menos tres combinaciones de generación y pestaña.
 
 ---
 
 ## Más pokémon
 
-### 11. Buscar pokémon por id y no por posición
+### 9. Buscar pokémon por id y no por posición
 
 **Problema:** `replacePokemonData` supone que la lista está completa y en orden. Si falta un id, modifica otro pokémon.
 
@@ -222,7 +202,7 @@ El contexto del proyecto y la forma de trabajar están en [CLAUDE.md](CLAUDE.md)
 - Funciona igual con una lista a la que se le quitó una entrada del medio.
 - Un respaldo antiguo con ids como texto se carga bien.
 
-### 12. Sumar pokémon nuevos sin perder lo marcado
+### 10. Sumar pokémon nuevos sin perder lo marcado
 
 **Problema:** quien ya usó la app nunca recibe los pokémon que se agreguen a `pokedex.json`.
 
@@ -237,99 +217,46 @@ El contexto del proyecto y la forma de trabajar están en [CLAUDE.md](CLAUDE.md)
 - Recargar otra vez no lo duplica.
 - Se quitó el pokémon de prueba.
 
-### 13. Agregar formas regionales
+### 11. Agregar formas regionales
 
-**Requiere:** tareas 11 y 12.
+**Requiere:** tareas 9 y 10.
 
-**Decidir antes:** ¿van en una sección propia, como las megas, o junto a su generación? Recomendado: sección propia, para que los totales por generación no cambien.
+**Decidir antes:** ¿van en una sección propia, como las megas, o junto a su generación? Recomendado: sección propia, para que las generaciones queden como están.
 
 **Pasos**
 - Copiar desde `Side/pokedex.json` las formas con `-alola`, `-galar`, `-hisui` y `-paldea`.
 - Dejar fuera `raticate-totem-alola`, `pikachu-alola-cap` y `darmanitan-galar-zen`. Quedan 57: 18 de Alola, 19 de Galar, 16 de Hisui y 4 de Paldea.
 - Agregar el botón de la sección y los nombres, por ejemplo "Rattata de Alola". Los tres Tauros de Paldea deben distinguirse.
-- Incluirlas en el resumen y en el TXT.
+- Agregar la sección en los tres sitios que separan por generación: `Home.vue` (la lista), `AppFooter.vue` ("Marcar/Desmarcar Todos") y `dataStore.js` (el TXT).
 
 **Listo cuando**
 - Se ven las 57 con imagen y nombre, y se pueden marcar.
 - Lo marcado antes sigue igual.
 
-### 14. Agregar las megas nuevas
+### 12. Agregar las megas nuevas
 
-**Requiere:** tareas 11 y 12.
+**Requiere:** tareas 9 y 10.
 
-**Contexto:** la app tiene 50 megas y primigenias. El 30-12-2026, `pokemon-go-api` listaba 65 en Pokémon GO, y PokéAPI tenía 49 megas que la app no trae, con ids del 10278 al 10326.
+**Contexto:** la app tiene 50 megas y primigenias. El 30-12-2026, PokéAPI tenía 49 megas que la app no trae, con ids del 10278 al 10326.
+
+**Decidido (31-12-2026):** se agregan todas, aunque algunas todavía no hayan salido en Pokémon GO.
 
 **Pasos**
-- Cruzar ambas listas y agregar solo las que estén en Pokémon GO, con el id de PokéAPI (la imagen depende de ese id).
+- Agregar las 49, con el id de PokéAPI (la imagen depende de ese id).
 - Revisar nombres poco comunes, como `raichu-mega-x`.
 
-Fuentes: `https://pokemon-go-api.github.io/pokemon-go-api/api/pokedex.json` (campo `megaEvolutions`) y `https://pokeapi.co/api/v2/pokemon?limit=2000`.
+Fuente: `https://pokeapi.co/api/v2/pokemon?limit=2000`.
 
 **Listo cuando**
 - Las megas agregadas se ven con imagen y nombre, y se pueden marcar.
+- No aparecen en Oscuro (tarea 7).
 - El usuario revisó la lista de las agregadas.
-
----
-
-## Disponibilidad en Pokémon GO
-
-### 15. Elegir la fuente de datos
-
-**Objetivo:** saber de dónde sacar qué pokémon existen en el juego y cuáles tienen shiny, oscuro, purificado y con suerte. Es investigación: no se cambia la app.
-
-**Lo revisado el 30-12-2026**
-
-| Fuente | Estado |
-|---|---|
-| `pogoapi.net/api/v1/released_pokemon.json` | 937 especies. Actualizado el 31-01-2026 |
-| `pogoapi.net/api/v1/shiny_pokemon.json` | 863 especies. Actualizado el 31-01-2026 |
-| `pogoapi.net/api/v1/shadow_pokemon.json` | 245 especies. **Es de septiembre de 2022, no sirve** |
-| `pokemon-go-api.github.io/pokemon-go-api/api/pokedex.json` | Actualizado ese mismo día. Trae formas regionales y nombres en español, pero no se encontró un campo que diga qué ya salió |
-| `github.com/PokeMiners/game_masters` | Datos internos del juego. Sin revisar; posible fuente para los oscuros |
-
-**Pasos**
-- Buscar una fuente vigente para los oscuros. Los purificados salen de los oscuros.
-- Definir la regla para "con suerte": solo se consiguen por intercambio, y casi ningún mítico se puede intercambiar.
-- Comparar cada fuente con unos 10 casos conocidos.
-- Anotar la decisión en esta tarea.
-
-**Listo cuando**
-- Cada categoría tiene una fuente o una regla, con su fecha y sus límites conocidos.
-
-### 16. Generar el archivo de disponibilidad
-
-**Requiere:** tarea 15.
-
-**Pasos**
-- Crear `Side/getDisponibilidad.py`, que descargue las fuentes y genere `Frontend/src/mocks/disponibilidad.json`: por cada id, qué categorías existen.
-- Mantenerlo separado de `pokedex.json`, para actualizarlo sin tocar las marcas.
-- Permitir correcciones a mano en un archivo aparte, que el script respete.
-- Si una fuente falla, el script se detiene y no sobrescribe el archivo anterior.
-
-**Listo cuando**
-- El archivo cubre todos los ids de la app.
-- Los casos conocidos de la tarea 15 dan el resultado correcto.
-
-### 17. Dejar de contar lo que no existe en el juego
-
-**Requiere:** tareas 8, 9 y 16.
-
-**Decidir antes:** ¿lo no disponible se oculta o se muestra en gris? Recomendado: gris en "Todos" y oculto en "Faltantes".
-
-**Pasos**
-- Quitar lo no disponible de "Faltantes", de los contadores, del resumen y del TXT.
-- "Marcar/Desmarcar Todos" no debe marcar lo no disponible.
-- Si el usuario ya marcó algo que figura como no disponible, contarlo igual: puede que el archivo esté atrasado.
-
-**Listo cuando**
-- "Faltantes" en Oscuro muestra solo pokémon que tienen versión oscura.
-- Los números coinciden entre el contador, el resumen y el TXT.
 
 ---
 
 ## Cierre
 
-### 18. Borrar lo que no se usa
+### 13. Borrar lo que no se usa
 
 **Pasos**
 - Borrar `Side/podekex.py`, que es un ejemplo sin uso, y el `package-lock.json` vacío de la raíz.
@@ -339,7 +266,7 @@ Fuentes: `https://pokemon-go-api.github.io/pokemon-go-api/api/pokedex.json` (cam
 **Listo cuando**
 - El build funciona, y las marcas se siguen guardando al recargar.
 
-### 19. Escribir el README
+### 14. Escribir el README
 
 **Problema:** `Frontend/README.md` es el de la plantilla de Vuetify y no hay uno del proyecto.
 

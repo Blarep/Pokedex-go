@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia';
 import { saveAs } from 'file-saver';
+import { canHave } from '@/utils/pokedex';
 
 // Plugin para guardar el estado en localStorage
 export const persistStatePlugin = (context) => {
@@ -57,7 +58,11 @@ export const useDataStore = defineStore('data', {
       
       categories.forEach((category) => {
         txtContent += `\n\n${category.charAt(0).toUpperCase() + category.slice(1)}:\n`;
-        for (const [region, pokemons] of Object.entries(regions)) {
+        for (const [region, regionPokemons] of Object.entries(regions)) {
+          const pokemons = regionPokemons.filter(pokemon => canHave(pokemon, category));
+          if (pokemons.length === 0) {
+            continue;
+          }
           const filteredPokemons = pokemons.filter(pokemon => pokemon[category]);
           const notFilteredPokemons = pokemons.filter(pokemon => !pokemon[category]);
           txtContent += `\n${region.charAt(0).toUpperCase() + region.slice(1)} - ${category.charAt(0).toUpperCase() + category.slice(1)}:\n`;

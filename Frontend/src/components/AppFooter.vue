@@ -13,7 +13,7 @@
       :title="item.title"
       density="compact"/>
     </v-btn-group>
-    <v-btn @click="askToggleAll()" title="Marcar/Desmarcar Todos" density="compact">
+    <v-btn @click="askToggleAll()" :disabled="nothingToToggle" title="Marcar/Desmarcar Todos" density="compact">
     Marcar/Desmarcar Todos
     </v-btn>
     <v-dialog v-model="toggleDialog" max-width="420">
@@ -78,6 +78,7 @@ import { useGenStore } from '@/store/genStore';
 import { useDataStore } from '@/store/dataStore';
 import { useTabStore } from '@/store/tabStore'; 
 import { useFilterStore } from '@/store/filterStore';
+import { canHave, isMega } from '@/utils/pokedex';
 
 const markFields = ['captured', 'shiny', 'dark', 'purified', 'lucky'];
 
@@ -191,6 +192,13 @@ function readBackup(text, knownIds) {
         ],
       }
     },
+    computed: {
+      // Las megas no pueden ser oscuras: solo queda algo que cambiar si alguna ya estaba marcada
+      nothingToToggle() {
+        return this.tabStore.getTab() === 'Oscuro' && this.genStore.getGen() === 10
+          && !this.dataStore.getListData().some((pokemon) => isMega(pokemon) && pokemon.dark);
+      },
+    },
     methods:{
       changeGen(selectedGen) {
         this.genStore.setGen(selectedGen);
@@ -263,11 +271,12 @@ function readBackup(text, knownIds) {
           9: novena,
           10: megas,
         };
+        const currentList = genMap[currentGen].filter(pokemon => canHave(pokemon, tabMap[currentTab]));
         // Verifica si hay al menos un Pokémon sin capturar
-        const atLeastOneNotCaptured = genMap[currentGen].some(pokemon => !pokemon[tabMap[currentTab]]);
-        
+        const atLeastOneNotCaptured = currentList.some(pokemon => !pokemon[tabMap[currentTab]]);
+
         // Si al menos uno no está capturado, marca todos; de lo contrario, desmarca todos
-        this.toggleList = genMap[currentGen];
+        this.toggleList = currentList;
         this.toggleField = tabMap[currentTab];
         this.toggleValue = atLeastOneNotCaptured;
 

@@ -1,22 +1,22 @@
 <template>
   <div class="container">
     <v-tabs
-      v-model="defaultTab"
+      v-model="tabStore.tab"
       grow>
       <v-tab
         v-for="tab in tabs"
         :key="tab"
-        :value="tab"
-        @click="saveTab(tab)">
+        :value="tab">
         {{ tab }}
       </v-tab>
     </v-tabs>
-    <v-window v-model="defaultTab">
+    <v-window v-model="tabStore.tab">
       <v-window-item
         class="pokemonList"
         v-for="tab in tabs"
         :key="tab"
         :value="tab">
+        <p v-if="noDarkMegas">Las megas no tienen versión oscura</p>
         <div v-for="pokemon in pokemonList">
           <PokimonCard
             :id="pokemon.id.toString()"
@@ -40,6 +40,7 @@
   import { useDataStore } from '@/store/dataStore';
   import { useTabStore } from '@/store/tabStore';
   import { useFilterStore } from '@/store/filterStore';
+  import { canHave } from '@/utils/pokedex';
 
   export default {
     setup() {
@@ -56,7 +57,6 @@
         genStore: useGenStore(),
         dataStore: useDataStore(),
         tabStore: useTabStore(),
-        defaultTab: 'Normal',
         defaultFilter: 'All',
         tabs: [
           'Normal', 'Shiny', 'Oscuro', 'Purificado', 'Con suerte'
@@ -93,6 +93,7 @@
           'Con suerte': 'lucky',
         }[currentTab];
         if (filterAttribute) {
+          filteredList = filteredList.filter(pokemon => canHave(pokemon, filterAttribute));
           const currentFilter = this.filterStore.getFilter();
           if (currentFilter === 'Obtained') {
             filteredList = filteredList.filter(pokemon => pokemon[filterAttribute]);
@@ -101,6 +102,9 @@
           }
         }
         return filteredList;
+      },
+      noDarkMegas() {
+        return this.tabStore.getTab() === 'Oscuro' && this.genStore.getGen() === 10 && this.pokemonList.length === 0;
       },
     },
     mounted() {
@@ -124,9 +128,6 @@
         this.novena = this.fullList.filter((item) => item.id >= 906 && item.id <= 1025);
         this.megas = this.fullList.filter((item) => item.name.includes("-mega") || item.name.includes("-primal"));
       },
-      saveTab(selectedTab) {
-        this.tabStore.setTab(selectedTab);
-      }
     },
   }
 </script>
